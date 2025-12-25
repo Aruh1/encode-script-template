@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# VapourSynth / vspreview
+.vsiew/
+.vspreview/
+.vssource/
+*.lwi
+*.ffindex
+
+# muxtools
+_workdir/
+output/
+
+# misc
+*.csv
+*.log

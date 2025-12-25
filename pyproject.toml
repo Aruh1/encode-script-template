@@ -1,0 +1,98 @@
+[project]
+name = "encodes"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "vapoursynth",
+
+    "pymediainfo",
+    "sox",
+
+    # JET (Jaded Encoding Thaumaturgy) - using git latest
+    "lvsfunc",
+    "muxtools",
+    "vsmuxtools",
+    "vsjetpack",
+    "vspreview",
+
+    # misc utilities
+    "awsmfunc",
+    "vodesfunc",
+]
+
+[dependency-groups]
+dev = ["mypy", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# JET ecosystem - git latest
+lvsfunc = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/lvsfunc" }
+muxtools = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/muxtools" }
+vsmuxtools = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-muxtools" }
+vsjetpack = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-jetpack" }
+vspreview = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-preview" }
+vodesfunc = { git = "https://github.com/Vodes/vodesfunc" }
+
+# misc
+awsmfunc = { git = "https://github.com/OpusGang/awsmfunc" }
+
+
+[tool.mypy]
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = true
+check_untyped_defs = true
+
+disallow_any_generics = true
+disallow_subclassing_any = true
+warn_return_any = true
+
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unused_configs = true
+warn_unreachable = true
+show_error_codes = true
+
+no_implicit_optional = true
+
+show_error_context = false
+show_column_numbers = true
+color_output = true
+error_summary = true
+pretty = true
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN101",  # Missing type annotation for `self` in method (deprecated)
+    "C901",    # `x` is too complex
+    "COM812",  # Trailing comma missing
+    "D",       # pydocstyle
+    "E501",    # Line too long
+    "EM",      # flake8-errmsg
+    "ERA001",  # Found commented-out code
+    "INP001",  # File `x` is part of an implicit namespace package. Add an `__init__.py`.
+    "ISC001",  # Implicitly concatenated string literals on one line
+    "PLR0913", # Too many arguments in function definition
+    "PLR2004", # Magic value used in comparison
+    "S101",    # Use of `assert` detected
+    "S311",    # Standard pseudo-random generators are not suitable for cryptographic purposes
+    "T201",    # `print` found
+    "TCH003",  # Move standard library import `...` into a type-checking block
+    "TD002",   # Missing author in TODO.
+    "TD003",   # Missing issue link on the line following this TODO.
+    "TRY003",  # Avoid specifying long messages outside the exception class
+]
+
+[tool.ruff.lint.isort]
+known-first-party = []
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
